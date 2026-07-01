@@ -28,10 +28,9 @@ jobs:
       - name: Create GitHub Release
         run: |
           TAG="build-$(date +%Y%m%d)-${{ github.run_id }}"
-          cd "$GITHUB_WORKSPACE/packages"
-          gh release create "$TAG" *.pkg.tar.zst \
+          gh release create "$TAG" "$GITHUB_WORKSPACE/packages/"*.pkg.tar.zst \
+            -R zamkara/noto-fonts \
             --title "Noto Fonts Arch Packages $TAG" \
-            --notes "Automated daily build of Noto Fonts ($(date +%Y-%m-%d))." \
-            --generate-notes
+            --notes "Automated daily build of Noto Fonts ($(date +%Y-%m-%d))."
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
